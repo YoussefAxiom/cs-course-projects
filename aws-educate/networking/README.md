@@ -58,3 +58,9 @@ python3 -m unittest discover -s tests    # 19 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**Why design a VPC on paper before creating one?**
+
+Because the expensive mistakes in networking are arithmetic, and arithmetic is free to check. Overlapping CIDR blocks, a subnet with no room for its addresses, a rule that admits more than intended - all of these can be found by a script over a JSON file in a second, and all of them are painful to find after resources exist. Paper design is not a substitute for testing; it is the cheapest part of it.
