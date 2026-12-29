@@ -1,0 +1,205 @@
+{
+  "note": "Forty invented messages. The label is the reference answer, written by hand, not by a model.",
+  "messages": [
+    {
+      "id": "S01",
+      "text": "LIMITED TIME offer: 70% off every course, buy now before midnight",
+      "label": "spam"
+    },
+    {
+      "id": "S02",
+      "text": "You are our lucky winner! Claim your prize by replying with your address",
+      "label": "spam"
+    },
+    {
+      "id": "S03",
+      "text": "Buy now and get a second licence free, this discount ends today",
+      "label": "spam"
+    },
+    {
+      "id": "S04",
+      "text": "Special offer for students: three months at half price, order today",
+      "label": "spam"
+    },
+    {
+      "id": "S05",
+      "text": "Congratulations, you won a tablet. Reply to claim your prize",
+      "label": "spam"
+    },
+    {
+      "id": "S06",
+      "text": "Last chance discount on the premium plan, buy now",
+      "label": "spam"
+    },
+    {
+      "id": "S07",
+      "text": "Win a laptop: enter the draw with this one-minute form",
+      "label": "spam"
+    },
+    {
+      "id": "S08",
+      "text": "Exclusive offer just for you, 50% off if you order before Friday",
+      "label": "spam"
+    },
+    {
+      "id": "S09",
+      "text": "Cheap certificates, limited time offer, order from our shop",
+      "label": "spam"
+    },
+    {
+      "id": "S10",
+      "text": "You have been chosen for our monthly draw. Reply with your address.",
+      "label": "spam"
+    },
+    {
+      "id": "P01",
+      "text": "Your password expires today. Verify your account here: http://secure-login.example",
+      "label": "phishing"
+    },
+    {
+      "id": "P02",
+      "text": "We detected unusual activity. Click this link to confirm your identity",
+      "label": "phishing"
+    },
+    {
+      "id": "P03",
+      "text": "Verify your account within 24 hours or it will be suspended",
+      "label": "phishing"
+    },
+    {
+      "id": "P04",
+      "text": "Please confirm your password to keep access: http://account-check.example",
+      "label": "phishing"
+    },
+    {
+      "id": "P05",
+      "text": "Your mailbox is full. Click this link to confirm your credentials",
+      "label": "phishing"
+    },
+    {
+      "id": "P06",
+      "text": "Security alert: verify your account now at http://verify-now.example",
+      "label": "phishing"
+    },
+    {
+      "id": "P07",
+      "text": "Your student account will be suspended. Confirm your password immediately",
+      "label": "phishing"
+    },
+    {
+      "id": "P08",
+      "text": "Invoice attached, sign in to verify your account and view it",
+      "label": "phishing"
+    },
+    {
+      "id": "P09",
+      "text": "Unusual sign-in attempt. Verify your identity through this link",
+      "label": "phishing"
+    },
+    {
+      "id": "P10",
+      "text": "We limited your mailbox until you re-authenticate here: http://mail-check.example",
+      "label": "phishing"
+    },
+    {
+      "id": "T01",
+      "text": "The app crashes when I open the settings page, can you fix it?",
+      "label": "support"
+    },
+    {
+      "id": "T02",
+      "text": "I get an error every time I try to upload a file",
+      "label": "support"
+    },
+    {
+      "id": "T03",
+      "text": "Login is not working since the last update, please help",
+      "label": "support"
+    },
+    {
+      "id": "T04",
+      "text": "There is a bug in the cart: the total is wrong",
+      "label": "support"
+    },
+    {
+      "id": "T05",
+      "text": "The update fails at 60 percent, what should I do?",
+      "label": "support"
+    },
+    {
+      "id": "T06",
+      "text": "My submission page shows an error 500",
+      "label": "support"
+    },
+    {
+      "id": "T07",
+      "text": "The printer driver crashes the laptop on start",
+      "label": "support"
+    },
+    {
+      "id": "T08",
+      "text": "After the update the app freezes on the loading screen",
+      "label": "support"
+    },
+    {
+      "id": "T09",
+      "text": "Cannot reset my password, the page shows an error",
+      "label": "support"
+    },
+    {
+      "id": "T10",
+      "text": "Thanks for the last fix, but the export still fails every time",
+      "label": "support"
+    },
+    {
+      "id": "M01",
+      "text": "See you at dinner tonight, mom is making rice",
+      "label": "personal"
+    },
+    {
+      "id": "M02",
+      "text": "Thanks for yesterday, it was a good study session",
+      "label": "personal"
+    },
+    {
+      "id": "M03",
+      "text": "Happy birthday! Hope the year is a good one",
+      "label": "personal"
+    },
+    {
+      "id": "M04",
+      "text": "Are we still meeting at the library at six?",
+      "label": "personal"
+    },
+    {
+      "id": "M05",
+      "text": "My brother will bring the car, see you soon",
+      "label": "personal"
+    },
+    {
+      "id": "M06",
+      "text": "Good luck in the exam tomorrow, you studied enough",
+      "label": "personal"
+    },
+    {
+      "id": "M07",
+      "text": "Dinner at our place on Friday, bring the notes",
+      "label": "personal"
+    },
+    {
+      "id": "M08",
+      "text": "Thanks for the notes, I owe you a coffee",
+      "label": "personal"
+    },
+    {
+      "id": "M09",
+      "text": "Call me when you finish the lecture, we are waiting",
+      "label": "personal"
+    },
+    {
+      "id": "M10",
+      "text": "Sorry, wrong number, that error was mine",
+      "label": "personal"
+    }
+  ]
+}

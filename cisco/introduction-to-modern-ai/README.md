@@ -1,23 +1,67 @@
-# Introduction to Modern AI
+# Introduction to Modern AI — a rule classifier with a measured accuracy
 
-**Project:** تصنيف محلي لرسائل ملفقة
-**Estimated project time:** 3 hours (time for the project itself, not the course length)
-**Platform:** Cisco Networking Academy
-**Status:** planned — the folder exists, the deliverable is not built yet.
+Forty invented messages, four categories, four keyword rules and a fallback, and an honest accuracy number against hand-written labels. No model, no API, no training: the point of the project is the measurement, not the classifier.
 
-## What the project asks for
+## What is in the box
 
-A local classification of 40 fabricated messages into 4 categories, at most 6 rules, an accuracy and error report, and 6 labelled prompts left untested. Acceptance: 80% accuracy against the reference labels and 3 explained failures.
+| file | what it is |
+| --- | --- |
+| `data/messages.json` | 40 invented messages, each with a hand-written label |
+| `data/prompts.json` | six labelled prompts, none of them run |
+| `src/classify.py` | four ordered rules plus a fallback: the whole classifier is one function |
+| `src/evaluate.py` | accuracy, per-category breakdown, and every failure explained |
+| `tests/test_modern_ai.py` | 12 tests |
 
-## المطلوب في المشروع
+## Run it
 
-تصنيف محلي لـ٤٠ رسالة ملفقة في ٤ فئات، بحد أقصى ٦ قواعد، تقرير دقة وأخطاء، و٦ توجيهات موسومة غير مختبرة. القبول: دقة ٨٠٪ مقابل الملصقات المرجعية و٣ إخفاقات مفسّرة.
+```bash
+python3 src/evaluate.py
+```
 
-## Scope rules
+Real output:
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the Cisco Networking Academy badge, and it is not one of the platform's own assessments.
+```
+rules: 4 (budget 6)   messages: 40
+accuracy: 37/40 = 92.5%   acceptance 80%
 
-## Deliverables
+category     n  correct    rate
+phishing    10       10    100%
+spam        10       10    100%
+support     10       10    100%
+personal    10        9     90%
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+failures:
+  S10  label=spam     predicted=other    rule=R6
+  P10  label=phishing predicted=other    rule=R6
+  M10  label=personal predicted=support  rule=R3
+
+explained failures: 3
+  S10: the message is spam, but none of the four keyword rules matched it, so it fell through to 'other'
+  P10: the message is phishing, but none of the four keyword rules matched it, so it fell through to 'other'
+  M10: the message is personal, but rule R3 matched a word that belongs to support, and the rules are ordered, so it decided
+
+RESULT: PASS
+```
+
+## The three failures are the interesting part
+
+- `S10` and `P10` were written without any of the keywords on purpose. A keyword classifier has no answer for a message that means something without saying it, and that is the honest limit of this approach.
+- `M10` ("Sorry, wrong number, that error was mine") contains the word `error`, so the support rule fires before the personal rule. Ordering rules buys precision on the common case and pays for it on the rare one.
+
+The acceptance line is 80% accuracy and three explained failures, and the run fails if either is missed. That is a much weaker claim than "the classifier works", and it is the claim the numbers support.
+
+## What this project taught
+
+- An accuracy number without the failures next to it is not a result. Three of forty here, each with a reason, says more than 92.5% on its own.
+- Rule order is a design decision, not a detail: phishing before spam, support before personal, and each choice costs something.
+- Writing the labels by hand first is what makes the measurement possible at all.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 12 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only.

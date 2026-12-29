@@ -6,7 +6,7 @@ Every project runs offline or on paper, with synthetic data. No cloud account, n
 
 ## Status
 
-All eight AWS Educate projects are built and tested (rows 1-8). The five Cisco projects are still `planned`: their folders hold the brief only. A project moves to `in progress` when its artifacts start landing in its folder, and to `done` when its acceptance criteria can be checked from the files in this repository.
+Eleven projects are built and tested (rows 1-11). Two Cisco projects are still `planned`: their folders hold the brief only. A project moves to `in progress` when its artifacts start landing in its folder, and to `done` when its acceptance criteria can be checked from the files in this repository.
 
 ## AWS Educate — 8 projects, 90 minutes each
 
@@ -25,9 +25,9 @@ All eight AWS Educate projects are built and tested (rows 1-8). The five Cisco p
 
 | # | course | project | time | status |
 | --- | --- | --- | --- | --- |
-| 9 | [Networking Basics](cisco/networking-basics/README.md) | تصميم شبكة منزل ومكتب وهمية | 6 h | planned |
-| 10 | [Endpoint Security](cisco/endpoint-security/README.md) | تحليل عينة اصطناعية وضوابط جهاز | 5 h | planned |
-| 11 | [Introduction to Modern AI](cisco/introduction-to-modern-ai/README.md) | تصنيف محلي لرسائل ملفقة | 3 h | planned |
+| 9 | [Networking Basics](cisco/networking-basics/README.md) | تصميم شبكة منزل ومكتب وهمية | 6 h | done — 13 tests |
+| 10 | [Endpoint Security](cisco/endpoint-security/README.md) | تحليل عينة اصطناعية وضوابط جهاز | 5 h | done — 19 tests |
+| 11 | [Introduction to Modern AI](cisco/introduction-to-modern-ai/README.md) | تصنيف محلي لرسائل ملفقة | 3 h | done — 12 tests |
 | 12 | [Network Defense](cisco/network-defense/README.md) | مخطط دفاع طبقي ومراجعة أحداث | 4 h | planned |
 | 13 | [Cyber Threat Management](cisco/cyber-threat-management/README.md) | صفحة سياسة وسجل مخاطر | 3 h | planned |
 

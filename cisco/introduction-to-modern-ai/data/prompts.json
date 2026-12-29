@@ -1,0 +1,35 @@
+{
+  "note": "Six labelled prompts for trying the classifier by hand. None of them has been run; the labels are what a person expects, not a result.",
+  "prompts": [
+    {
+      "id": "Q1",
+      "text": "Claim your free prize by replying now",
+      "expected": "spam"
+    },
+    {
+      "id": "Q2",
+      "text": "Confirm your password at this link to keep your account",
+      "expected": "phishing"
+    },
+    {
+      "id": "Q3",
+      "text": "The app crashes when I export a report",
+      "expected": "support"
+    },
+    {
+      "id": "Q4",
+      "text": "See you after the lecture, bring the book",
+      "expected": "personal"
+    },
+    {
+      "id": "Q5",
+      "text": "Limited time offer for students on the premium plan",
+      "expected": "spam"
+    },
+    {
+      "id": "Q6",
+      "text": "Your account is suspended, verify your identity here",
+      "expected": "phishing"
+    }
+  ]
+}

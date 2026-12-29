@@ -1,0 +1,225 @@
+{
+  "site": "A home office and a small studio upstairs, one internet line, one router, one switch per floor",
+  "subnets": [
+    {
+      "name": "home-lan",
+      "cidr": "192.168.10.0/27",
+      "gateway": "192.168.10.1",
+      "vlan": 10,
+      "purpose": "phones, laptops and the printer"
+    },
+    {
+      "name": "office-lan",
+      "cidr": "192.168.10.32/27",
+      "gateway": "192.168.10.33",
+      "vlan": 20,
+      "purpose": "the work machines and the NAS"
+    }
+  ],
+  "devices": [
+    {
+      "name": "router",
+      "subnet": "home-lan",
+      "ip": "192.168.10.1",
+      "role": "gateway and DHCP for both VLANs"
+    },
+    {
+      "name": "switch-home",
+      "subnet": "home-lan",
+      "ip": "192.168.10.2",
+      "role": "unmanaged switch on the ground floor"
+    },
+    {
+      "name": "laptop-home",
+      "subnet": "home-lan",
+      "ip": "192.168.10.10",
+      "role": "family laptop"
+    },
+    {
+      "name": "phone-a",
+      "subnet": "home-lan",
+      "ip": "192.168.10.11",
+      "role": "phone on wifi"
+    },
+    {
+      "name": "phone-b",
+      "subnet": "home-lan",
+      "ip": "192.168.10.12",
+      "role": "second phone on wifi"
+    },
+    {
+      "name": "printer",
+      "subnet": "home-lan",
+      "ip": "192.168.10.20",
+      "role": "network printer, fixed address"
+    },
+    {
+      "name": "tv",
+      "subnet": "home-lan",
+      "ip": "192.168.10.21",
+      "role": "television, streaming only"
+    },
+    {
+      "name": "switch-office",
+      "subnet": "office-lan",
+      "ip": "192.168.10.33",
+      "role": "managed layer-3 switch, gateway for the office VLAN"
+    },
+    {
+      "name": "workstation",
+      "subnet": "office-lan",
+      "ip": "192.168.10.40",
+      "role": "the machine the work happens on"
+    },
+    {
+      "name": "nas",
+      "subnet": "office-lan",
+      "ip": "192.168.10.41",
+      "role": "backups, fixed address"
+    },
+    {
+      "name": "office-laptop",
+      "subnet": "office-lan",
+      "ip": "192.168.10.42",
+      "role": "second work machine"
+    },
+    {
+      "name": "office-printer",
+      "subnet": "office-lan",
+      "ip": "192.168.10.50",
+      "role": "label printer, fixed address"
+    }
+  ],
+  "rules": [
+    {
+      "id": "C1",
+      "from": "home-lan",
+      "to": "office-lan",
+      "port": 445,
+      "allow": false,
+      "why": "file sharing from the home side is how ransomware spreads sideways"
+    },
+    {
+      "id": "C2",
+      "from": "office-lan",
+      "to": "home-lan",
+      "port": 80,
+      "allow": true,
+      "why": "the office machines may open the printer's web page"
+    },
+    {
+      "id": "C3",
+      "from": "office-lan",
+      "to": "home-lan",
+      "port": 22,
+      "allow": false,
+      "why": "nothing in the home network speaks SSH"
+    },
+    {
+      "id": "C4",
+      "from": "home-lan",
+      "to": "office-lan",
+      "port": 22,
+      "allow": false,
+      "why": "the office machines are not managed from the home side"
+    },
+    {
+      "id": "C5",
+      "from": "home-lan",
+      "to": "wan",
+      "port": 443,
+      "allow": true,
+      "why": "everyone browses"
+    },
+    {
+      "id": "C6",
+      "from": "office-lan",
+      "to": "wan",
+      "port": 443,
+      "allow": true,
+      "why": "the work machines need the internet"
+    },
+    {
+      "id": "C7",
+      "from": "wan",
+      "to": "office-lan",
+      "port": 0,
+      "allow": false,
+      "why": "nothing inbound from the internet to the office network"
+    },
+    {
+      "id": "C8",
+      "from": "wan",
+      "to": "home-lan",
+      "port": 0,
+      "allow": false,
+      "why": "nothing inbound from the internet to the home network"
+    }
+  ],
+  "cases": [
+    {
+      "id": "K1",
+      "from": "laptop-home",
+      "to": "printer",
+      "port": 80,
+      "expected": true,
+      "why": "the printer's web page from the family laptop"
+    },
+    {
+      "id": "K2",
+      "from": "phone-a",
+      "to": "office-lan",
+      "port": 445,
+      "expected": false,
+      "why": "file sharing from a phone into the office network"
+    },
+    {
+      "id": "K3",
+      "from": "workstation",
+      "to": "printer",
+      "port": 80,
+      "expected": true,
+      "why": "the office machine opening the home printer page"
+    },
+    {
+      "id": "K4",
+      "from": "workstation",
+      "to": "nas",
+      "port": 445,
+      "expected": true,
+      "why": "backups inside the office network"
+    },
+    {
+      "id": "K5",
+      "from": "tv",
+      "to": "wan",
+      "port": 443,
+      "expected": true,
+      "why": "streaming"
+    },
+    {
+      "id": "K6",
+      "from": "wan",
+      "to": "nas",
+      "port": 445,
+      "expected": false,
+      "why": "the NAS is not exposed to the internet"
+    },
+    {
+      "id": "K7",
+      "from": "phone-b",
+      "to": "office-printer",
+      "port": 22,
+      "expected": false,
+      "why": "SSH to the label printer from the home side"
+    },
+    {
+      "id": "K8",
+      "from": "office-laptop",
+      "to": "wan",
+      "port": 443,
+      "expected": true,
+      "why": "normal browsing from the office"
+    }
+  ]
+}
