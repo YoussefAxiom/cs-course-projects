@@ -1,0 +1,169 @@
+{
+  "network": "A small studio network: one internet line, a firewall, an office VLAN, a guest wifi, and one server holding backups.",
+  "layers": [
+    {
+      "name": "perimeter",
+      "job": "decide what may enter from the internet",
+      "controls": [
+        "default-deny inbound",
+        "no management ports open",
+        "monthly rule review"
+      ]
+    },
+    {
+      "name": "network",
+      "job": "decide what may move between the VLANs",
+      "controls": [
+        "guest wifi cannot reach the office VLAN",
+        "server only accepts the app port from the office VLAN",
+        "one admin jump host"
+      ]
+    },
+    {
+      "name": "host",
+      "job": "decide what a machine may do once it is running",
+      "controls": [
+        "disk encryption on the laptop",
+        "host firewall on public networks",
+        "key-only SSH on the server"
+      ]
+    },
+    {
+      "name": "data",
+      "job": "decide who may read what is stored",
+      "controls": [
+        "encrypted backups, one copy off site",
+        "restore tested monthly",
+        "log retention of 90 days"
+      ]
+    },
+    {
+      "name": "people",
+      "job": "decide who is allowed to do what, and how it is checked",
+      "controls": [
+        "two-person approval for new admin accounts",
+        "quarterly access review",
+        "phishing exercise twice a year"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "A01",
+      "from": "internet",
+      "to": "office-vlan",
+      "port": 0,
+      "allow": false,
+      "why": "nothing inbound from the internet reaches the office VLAN"
+    },
+    {
+      "id": "A02",
+      "from": "internet",
+      "to": "guest-wifi",
+      "port": 0,
+      "allow": false,
+      "why": "guests receive connections, they do not accept them"
+    },
+    {
+      "id": "A03",
+      "from": "guest-wifi",
+      "to": "office-vlan",
+      "port": 0,
+      "allow": false,
+      "why": "a guest device must not reach work machines"
+    },
+    {
+      "id": "A04",
+      "from": "guest-wifi",
+      "to": "internet",
+      "port": 443,
+      "allow": true,
+      "why": "guests need to browse the web, and nothing else is opened to them"
+    },
+    {
+      "id": "A05",
+      "from": "office-vlan",
+      "to": "server",
+      "port": 443,
+      "allow": true,
+      "why": "the office machines use the app on the server"
+    },
+    {
+      "id": "A06",
+      "from": "office-vlan",
+      "to": "server",
+      "port": 22,
+      "allow": true,
+      "why": "administration goes through the jump host only"
+    },
+    {
+      "id": "A07",
+      "from": "guest-wifi",
+      "to": "server",
+      "port": 22,
+      "allow": false,
+      "why": "no administration from the guest network"
+    },
+    {
+      "id": "A08",
+      "from": "server",
+      "to": "internet",
+      "port": 443,
+      "allow": true,
+      "why": "the server fetches updates and sends encrypted backups"
+    },
+    {
+      "id": "A09",
+      "from": "server",
+      "to": "office-vlan",
+      "port": 445,
+      "allow": false,
+      "why": "the server does not push file shares to work machines"
+    },
+    {
+      "id": "A10",
+      "from": "internet",
+      "to": "server",
+      "port": 22,
+      "allow": false,
+      "why": "SSH on the server is never exposed to the internet"
+    }
+  ],
+  "cases": [
+    {
+      "id": "K1",
+      "case": "A laptop is lost in a taxi",
+      "layer": "host",
+      "control": "disk encryption on the laptop",
+      "why": "the data on the disk stays unreadable"
+    },
+    {
+      "id": "K2",
+      "case": "A guest device tries to reach a work machine",
+      "layer": "network",
+      "control": "guest wifi cannot reach the office VLAN",
+      "why": "the VLAN rule stops it before the host is involved"
+    },
+    {
+      "id": "K3",
+      "case": "The server disk fails",
+      "layer": "data",
+      "control": "restore tested monthly",
+      "why": "the tested restore is the only thing that proves the backup is usable"
+    },
+    {
+      "id": "K4",
+      "case": "An attacker scans the server from the internet",
+      "layer": "perimeter",
+      "control": "default-deny inbound",
+      "why": "nothing answers because nothing was opened"
+    },
+    {
+      "id": "K5",
+      "case": "A new admin account is requested by one person",
+      "layer": "people",
+      "control": "two-person approval for new admin accounts",
+      "why": "one person cannot create an admin alone"
+    }
+  ]
+}

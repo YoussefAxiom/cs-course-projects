@@ -1,0 +1,10 @@
+{
+  "exercise": "A fictional exercise: the studio laptop is reported lost on a Friday evening with the backup client signed in.",
+  "stages": [
+    {"stage": "identify", "at": "Friday 19:10", "action": "confirm which device is missing and what it had access to", "evidence": "the device serial and the access list as it stood that morning"},
+    {"stage": "contain", "at": "Friday 19:25", "action": "revoke the backup client session and rotate the disk encryption recovery key", "evidence": "the session revocation record and the key rotation timestamp"},
+    {"stage": "eradicate", "at": "Friday 20:05", "action": "remove the device from the trusted list and change the shared account password", "evidence": "the trusted-list export after the removal"},
+    {"stage": "recover", "at": "Saturday 09:30", "action": "run the monthly restore test early to prove the backups are intact", "evidence": "the restore test record with date and result"},
+    {"stage": "review", "at": "Monday 11:00", "action": "review the policy rule that allowed a signed-in backup client on a travelling laptop", "evidence": "the review note and the policy change it produced"}
+  ]
+}

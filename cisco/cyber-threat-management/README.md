@@ -1,23 +1,61 @@
-# Cyber Threat Management
+# Cyber Threat Management — a policy, a scored risk register, a five-stage response
 
-**Project:** صفحة سياسة وسجل مخاطر
-**Estimated project time:** 3 hours (time for the project itself, not the course length)
-**Platform:** Cisco Networking Academy
-**Status:** planned — the folder exists, the deliverable is not built yet.
+A one-page policy, five risks scored as likelihood x impact with a control and an owner each, and a five-stage response to a fictional exercise with five pieces of evidence preserved. Section 2.4 of the course material is out of scope, in reading and in practice, and the policy says so.
 
-## What the project asks for
+## What is in the box
 
-A policy page, a risk register of 5 risks scored as likelihood x impact with a control for each, a five-stage response to a fictional exercise, and 5 items of synthetic evidence preserved. Section 2.4 is entirely out of scope, reading and practice.
+| file | what it is |
+| --- | --- |
+| `docs/policy.md` | the policy page: purpose, scope, rules, roles, review, and the explicit exclusion |
+| `data/risks.json` | five risks with likelihood, impact, control and owner |
+| `data/response.json` | the five-stage response with a time and evidence for each stage |
+| `src/risk.py` | scores and ranks the register, and checks it |
+| `src/response.py` | walks the response and checks the evidence |
+| `src/check_policy.py` | checks the policy has its sections and its out-of-scope note |
+| `tests/test_threat_management.py` | 17 tests |
 
-## المطلوب في المشروع
+## Run it
 
-صفحة سياسة، سجل ٥ مخاطر بحساب الاحتمال × الأثر وضابط لكل منها، استجابة تمرين وهمي من ٥ مراحل، وحفظ ٥ عناصر دليل اصطناعي. القسم 2.4 كاملًا خارج النطاق قراءةً وممارسةً.
+```bash
+python3 src/risk.py
+python3 src/response.py
+python3 src/check_policy.py
+```
 
-## Scope rules
+Real output:
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the Cisco Networking Academy badge, and it is not one of the platform's own assessments.
+```
+id   L  I  score  band       owner     risk
+R2   2  5     10  medium     operator  The backups turn out to be unusable when they are needed
+R4   2  5     10  medium     owner     An extra admin account is created quietly
+R1   3  5     15  high       owner     A lost laptop exposes the studio's data
+...
+RESULT: PASS - five risks, each scored, owned and answered by a control
+```
 
-## Deliverables
+```
+RESULT: PASS - five stages in order, 5 pieces of evidence preserved
+RESULT: PASS - five sections, an explicit out-of-scope note naming section 2.4, and rules written as obligations
+```
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+## Scoring, and why an owner is part of it
+
+`likelihood x impact` on a 1-5 scale puts each risk in a band, and the register is ranked by score. The checker also refuses a risk whose owner is not one of the three roles, because a risk with no owner is a risk nobody is doing anything about.
+
+The five-stage response follows identify, contain, eradicate, recover, review, and every stage has to keep a piece of evidence. A stage with no evidence fails the check: "we contained it" is not a record.
+
+## What this project taught
+
+- Scoring forces an argument you can lose. Writing `likelihood 3, impact 5` next to "a lost laptop" made me defend both numbers instead of saying "high".
+- Evidence is the part of an incident response that is usually missing. Naming one artifact per stage, up front, is what makes the response reviewable.
+- An explicit out-of-scope line is worth more than a vague scope: section 2.4 is named, excluded, and nothing in the register depends on it.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 17 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only.

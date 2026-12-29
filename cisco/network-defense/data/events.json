@@ -1,0 +1,145 @@
+{
+  "note": "Twenty invented events for a fictional network. Nothing here was captured from a real machine.",
+  "events": [
+    {
+      "id": "V01",
+      "what": "failed SSH logins from 203.0.113.44, 3 in a row",
+      "verdict": "investigate",
+      "layer": "perimeter",
+      "rule": "A02/A10"
+    },
+    {
+      "id": "V02",
+      "what": "a guest phone requests a page from the office VLAN",
+      "verdict": "denied",
+      "layer": "network",
+      "rule": "A03"
+    },
+    {
+      "id": "V03",
+      "what": "the server downloads package updates over 443",
+      "verdict": "allowed",
+      "layer": "network",
+      "rule": "A08"
+    },
+    {
+      "id": "V04",
+      "what": "an office laptop opens the app on the server over 443",
+      "verdict": "allowed",
+      "layer": "network",
+      "rule": "A05"
+    },
+    {
+      "id": "V05",
+      "what": "a scan from the internet against port 22 on the server",
+      "verdict": "denied",
+      "layer": "perimeter",
+      "rule": "A10"
+    },
+    {
+      "id": "V06",
+      "what": "a USB stick is attached to the office laptop",
+      "verdict": "investigate",
+      "layer": "host",
+      "rule": "host control"
+    },
+    {
+      "id": "V07",
+      "what": "the server tries to open a file share on a work machine",
+      "verdict": "denied",
+      "layer": "network",
+      "rule": "A09"
+    },
+    {
+      "id": "V08",
+      "what": "a guest device tries SSH to the server",
+      "verdict": "denied",
+      "layer": "network",
+      "rule": "A07"
+    },
+    {
+      "id": "V09",
+      "what": "the backup job finishes and uploads an encrypted copy",
+      "verdict": "allowed",
+      "layer": "data",
+      "rule": "backup control"
+    },
+    {
+      "id": "V10",
+      "what": "the antivirus update is disabled on the laptop",
+      "verdict": "investigate",
+      "layer": "host",
+      "rule": "host control"
+    },
+    {
+      "id": "V11",
+      "what": "a new admin account is created without a second approver",
+      "verdict": "investigate",
+      "layer": "people",
+      "rule": "people control"
+    },
+    {
+      "id": "V12",
+      "what": "an office laptop browses a public website",
+      "verdict": "allowed",
+      "layer": "network",
+      "rule": "A04 equivalent"
+    },
+    {
+      "id": "V13",
+      "what": "an inbound connection from the internet to the office VLAN",
+      "verdict": "denied",
+      "layer": "perimeter",
+      "rule": "A01"
+    },
+    {
+      "id": "V14",
+      "what": "a restore from last week's backup is started",
+      "verdict": "allowed",
+      "layer": "data",
+      "rule": "restore control"
+    },
+    {
+      "id": "V15",
+      "what": "a guest device browses a public website",
+      "verdict": "allowed",
+      "layer": "network",
+      "rule": "A04"
+    },
+    {
+      "id": "V16",
+      "what": "five failed logins then a success from the same address",
+      "verdict": "investigate",
+      "layer": "perimeter",
+      "rule": "A02/A10"
+    },
+    {
+      "id": "V17",
+      "what": "the server sends a backup to the off-site copy",
+      "verdict": "allowed",
+      "layer": "data",
+      "rule": "backup control"
+    },
+    {
+      "id": "V18",
+      "what": "the host firewall is turned off on a hotel network",
+      "verdict": "investigate",
+      "layer": "host",
+      "rule": "host control"
+    },
+    {
+      "id": "V19",
+      "what": "an office laptop reaches the server on port 22 from the jump host",
+      "verdict": "allowed",
+      "layer": "network",
+      "rule": "A06"
+    },
+    {
+      "id": "V20",
+      "what": "a login from an unknown country to the server",
+      "verdict": "investigate",
+      "layer": "perimeter",
+      "rule": "A10"
+    }
+  ]
+}

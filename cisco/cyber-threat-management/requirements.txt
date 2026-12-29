@@ -1,0 +1,2 @@
+# No third-party dependencies.
+# Python 3.10 or newer; everything here uses the standard library only.

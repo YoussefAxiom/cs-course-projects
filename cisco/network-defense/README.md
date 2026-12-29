@@ -1,23 +1,60 @@
-# Network Defense
+# Network Defense — a layered defence, ten rules, twenty reviewed events
 
-**Project:** مخطط دفاع طبقي ومراجعة أحداث
-**Estimated project time:** 4 hours (time for the project itself, not the course length)
-**Platform:** Cisco Networking Academy
-**Status:** planned — the folder exists, the deliverable is not built yet.
+Five layers, ten access rules with a reason each, five cases each answered by a named control, and a review of twenty synthetic events. All of it on paper: nothing is applied to a device, nothing is scanned, and no code is analysed.
 
-## What the project asks for
+## What is in the box
 
-A layered defence diagram for a fictional network, 10 justified access rules, a review of 20 synthetic events, and protection controls chosen for 5 cases on paper only. No changes applied, no scanning, no code analysis.
+| file | what it is |
+| --- | --- |
+| `design/defence.json` | five layers with controls, ten rules, five cases |
+| `data/events.json` | twenty invented events with the verdict each one should get |
+| `src/defence.py` | checks the design and draws the layered picture |
+| `src/triage.py` | reviews the twenty events and counts them |
+| `tests/test_network_defence.py` | 13 tests |
 
-## المطلوب في المشروع
+## Run it
 
-مخطط دفاع طبقي لشبكة وهمية، ١٠ قواعد وصول مبررة، مراجعة ٢٠ حدثًا اصطناعيًا، واختيار ضوابط حماية لـ٥ حالات على الورق فقط. بلا تطبيق تغييرات أو فحص أو تحليل شفرات.
+```bash
+python3 src/defence.py      # check the design and draw it
+python3 src/triage.py       # review the twenty events
+```
 
-## Scope rules
+Real output:
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the Cisco Networking Academy badge, and it is not one of the platform's own assessments.
+```
+rules: 10   cases: 5
+RESULT: PASS - five layers, ten justified rules, five cases each answered by a named control
+```
 
-## Deliverables
+```
+counts: allowed 8, denied 5, investigate 7
+RESULT: PASS - 20 events reviewed, each with a verdict and the layer that decided it
+```
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+## The layers
+
+| layer | what it decides |
+| --- | --- |
+| perimeter | what may enter from the internet |
+| network | what may move between the VLANs |
+| host | what a machine may do once it is running |
+| data | who may read what is stored |
+| people | who is allowed to do what, and how that is checked |
+
+A case is only accepted if it names a control that exists in one of those layers. That rule is what stops the design from turning into a wish list: "we would notice" is not a control, "two-person approval for new admin accounts" is.
+
+## What this project taught
+
+- Defence in depth is a claim you can check: for each case, which layer stops it. When two cases were answered by the same layer, it showed where the design leaned on one control.
+- Seven of the twenty events are "investigate", not "allowed" or "denied", which is the honest answer for a USB stick or a disabled antivirus. A review that only has allow and deny is hiding the part that needs a person.
+- Writing the reason next to each rule is what makes the rule reviewable a month later, and the checker refuses anything shorter than five words.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 13 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only.

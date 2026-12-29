@@ -1,0 +1,10 @@
+{
+  "note": "Five risks for the fictional studio network. Likelihood and impact are 1-5 and the score is their product.",
+  "risks": [
+    {"id": "R1", "risk": "A lost laptop exposes the studio's data", "likelihood": 3, "impact": 5, "control": "disk encryption on the laptop and a same-day report rule", "owner": "owner"},
+    {"id": "R2", "risk": "The backups turn out to be unusable when they are needed", "likelihood": 2, "impact": 5, "control": "a restore tested every month with a recorded result", "owner": "operator"},
+    {"id": "R3", "risk": "A guest device reaches a work machine", "likelihood": 2, "impact": 4, "control": "guest wifi separated from the office VLAN by a deny rule", "owner": "operator"},
+    {"id": "R4", "risk": "An extra admin account is created quietly", "likelihood": 2, "impact": 5, "control": "two-person approval and a quarterly access review", "owner": "owner"},
+    {"id": "R5", "risk": "A phishing message gets a password from a work account", "likelihood": 4, "impact": 3, "control": "key-only SSH, no password reuse, and two phishing exercises a year", "owner": "reviewer"}
+  ]
+}
