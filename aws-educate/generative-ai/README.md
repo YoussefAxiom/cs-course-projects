@@ -57,3 +57,9 @@ python3 -m unittest discover -s tests    # 13 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**The scoring sheet is empty on purpose. Why not fill it with plausible scores?**
+
+Because a score is a measurement, and filling it without a model answering and a person judging would be inventing data. An empty sheet with a stated criterion is an honest "not evaluated yet"; a filled sheet with invented numbers is a claim that would be quoted later as if it meant something. The tooling says plainly when nothing has been evaluated, which is the only way the file can be trusted when it is not empty.
