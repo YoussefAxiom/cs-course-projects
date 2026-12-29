@@ -12,7 +12,9 @@ All thirteen projects are built and tested: **173 tests across the 13 projects**
 for d in aws-educate/* cisco/*; do
   [ -d "$d/tests" ] && (cd "$d" && python3 -m unittest discover -s tests 2>&1 | tail -3)
 done
-``` Every folder holds working code, `tests/`, an English and an Arabic README, and a requirements file. The status column says `done` when a project's acceptance criteria can be checked from the files in this repository, which is now true for all of them.
+```
+
+Every folder holds working code, `tests/`, an English and an Arabic README, and a requirements file. The status column says `done` when a project's acceptance criteria can be checked from the files in this repository, which is now true for all of them.
 
 ## AWS Educate — 8 projects, 90 minutes each
 
