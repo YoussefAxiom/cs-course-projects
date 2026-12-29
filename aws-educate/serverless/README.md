@@ -55,3 +55,9 @@ python3 -m unittest discover -s tests    # 10 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**Why must the run end with a count that accounts for every event?**
+
+Because a queue's failure mode is a lost message, and a lost message does not raise an error. Counting in (events produced) against out (processed plus dead-lettered) is the only way to notice that an event vanished during a retry or a visibility timeout. Any test that only checks "the handler worked" would pass while quietly dropping the events that never reached it.
