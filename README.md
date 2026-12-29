@@ -6,7 +6,7 @@ Every project runs offline or on paper, with synthetic data. No cloud account, n
 
 ## Status
 
-Three projects are built and tested (rows 1-3). The rest are still `planned`: their folders hold the brief only. A project moves to `in progress` when its artifacts start landing in its folder, and to `done` when its acceptance criteria can be checked from the files in this repository.
+Six projects are built and tested (rows 1-6). The rest are still `planned`: their folders hold the brief only. A project moves to `in progress` when its artifacts start landing in its folder, and to `done` when its acceptance criteria can be checked from the files in this repository.
 
 ## AWS Educate — 8 projects, 90 minutes each
 
@@ -15,9 +15,9 @@ Three projects are built and tested (rows 1-3). The rest are still `planned`: th
 | 1 | [Cloud 101](aws-educate/cloud-101/README.md) | خريطة خدمات وتصميم من ثلاث طبقات | 90 min | done — 11 tests |
 | 2 | [Getting Started with Compute](aws-educate/compute/README.md) | محاكاة نسخة حوسبة محلية | 90 min | done — 11 tests |
 | 3 | [Getting Started with Cloud Operations](aws-educate/cloud-operations/README.md) | غرفة عمليات محلية | 90 min | done — 15 tests |
-| 4 | [Getting Started with Networking](aws-educate/networking/README.md) | مخطط VPC افتراضي | 90 min | planned |
-| 5 | [Getting Started with Databases](aws-educate/databases/README.md) | قاعدة محلية ببيانات مولّدة | 90 min | planned |
-| 6 | [Getting Started with Serverless](aws-educate/serverless/README.md) | محاكاة دالة وطابور محليًا | 90 min | planned |
+| 4 | [Getting Started with Networking](aws-educate/networking/README.md) | مخطط VPC افتراضي | 90 min | done — 19 tests |
+| 5 | [Getting Started with Databases](aws-educate/databases/README.md) | قاعدة محلية ببيانات مولّدة | 90 min | done — 9 tests |
+| 6 | [Getting Started with Serverless](aws-educate/serverless/README.md) | محاكاة دالة وطابور محليًا | 90 min | done — 10 tests |
 | 7 | [Introduction to Generative AI](aws-educate/generative-ai/README.md) | دفتر توجيهات ومعايير تقييم | 90 min | planned |
 | 8 | [Machine Learning Foundations](aws-educate/machine-learning-foundations/README.md) | خط تدريب وتقييم محلي | 90 min | planned |
 

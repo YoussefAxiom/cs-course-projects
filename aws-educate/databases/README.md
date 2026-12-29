@@ -1,23 +1,53 @@
-# Getting Started with Databases
+# Getting Started with Databases — a local database with generated data
 
-**Project:** قاعدة محلية ببيانات مولّدة
-**Estimated project time:** 90 minutes (time for the project itself, not the course length)
-**Platform:** AWS Educate
-**Status:** planned — the folder exists, the deliverable is not built yet.
+A real database file with four related tables, generated data, twelve queries that answer real questions, and a backup-and-restore test that compares the data before and after instead of trusting that it worked.
 
-## What the project asks for
+## What is in the box
 
-A local database with generated data: four tables, 12 queries, an application connection, and a local restore test.
+| file | what it is |
+| --- | --- |
+| `src/schema.sql` | four tables with primary keys, foreign keys, checks and two indexes |
+| `src/build_db.py` | builds the database and fills it with generated data from a seed |
+| `src/queries.py` | the twelve queries, each with a name, run and printed |
+| `src/backup.py` | backs up, deletes the original on purpose, restores, and compares a fingerprint |
+| `tests/test_databases.py` | 9 tests |
 
-## المطلوب في المشروع
+The database file is not committed: `python3 src/build_db.py` rebuilds it byte-for-byte from the seed.
 
-قاعدة محلية ببيانات مولّدة: أربعة جداول، ١٢ استعلامًا، اتصال تطبيق، واختبار استعادة محلي.
+## Run it
 
-## Scope rules
+```bash
+python3 src/build_db.py          # 40 students, 4 courses, 83 enrolments, 76 payments
+python3 src/queries.py           # the twelve queries
+python3 src/backup.py            # restore test
+```
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the AWS Educate badge, and it is not one of the platform's own assessments.
+Real output from the restore test:
 
-## Deliverables
+```
+fingerprint before: 109b8d815afd261de5382a3e4fe6906ddfdafa4a981533c0631afce6905623d1
+fingerprint after:  109b8d815afd261de5382a3e4fe6906ddfdafa4a981533c0631afce6905623d1
+RESULT: PASS - the restored database is byte-for-byte the same data
+```
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+## The twelve queries
+
+Counting students and enrolments, enrolments and revenue per course, the status mix, students with no enrolment, the busiest students, enrolments with no payment, cancelled enrolments that still paid, the average payment, the five most recent payments, and which courses are full.
+
+They are not twelve variations of `SELECT *`. `Q04` joins three tables to turn payments into revenue per course, `Q06` is an anti-join for students who never enrolled, `Q08` and `Q09` are the two questions a finance person actually asks, and `Q12` uses a `CASE` to say whether a course is full.
+
+## What this project taught
+
+- Constraints are the cheapest bug report. `UNIQUE (student_id, course_id)` makes a double enrolment impossible, and `CHECK (status IN (...))` makes a typo in a status impossible, without a single line of application code.
+- A backup is only real once a restore has been compared. Hashing every row before and after is three lines and removes the doubt.
+- Generated data with a seed means the README numbers are reproducible by anyone, which is what makes them worth writing down.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 9 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. `sqlite3` ships with Python, so nothing to install.

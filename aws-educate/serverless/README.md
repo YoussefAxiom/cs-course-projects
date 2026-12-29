@@ -1,23 +1,57 @@
-# Getting Started with Serverless
+# Getting Started with Serverless — a queue and a function, simulated locally
 
-**Project:** محاكاة دالة وطابور محليًا
-**Estimated project time:** 90 minutes (time for the project itself, not the course length)
-**Platform:** AWS Educate
-**Status:** planned — the folder exists, the deliverable is not built yet.
+A queue, a function and a dead letter queue, all in one process. Ten synthetic events go in, and the run ends with a count that proves every event was either processed or moved to the dead letter queue. Then six failure cases run through the same simulator to show the behaviours a real queue has to get right.
 
-## What the project asks for
+## What is in the box
 
-A local function-and-queue simulation: JSON configuration, 10 synthetic events processed with no loss, and a matrix of 6 failure cases.
+| file | what it is |
+| --- | --- |
+| `configs/app.json` | the function, the queue, the batch size, the visibility timeout, the max receive count and the DLQ |
+| `src/queue_sim.py` | the simulator: events, retries, dead lettering, and a report that accounts for every event |
+| `src/failure_matrix.py` | six failure cases with the expected behaviour of each |
+| `tests/test_queue_sim.py` | 10 tests |
 
-## المطلوب في المشروع
+## Run it
 
-محاكاة محلية لدالة وطابور: إعداد JSON، معالجة ١٠ أحداث اصطناعية بلا فقد، ومصفوفة ٦ حالات فشل.
+```bash
+python3 src/queue_sim.py                 # 10 events, two that always fail, one that is flaky
+python3 src/failure_matrix.py            # the six cases
+```
 
-## Scope rules
+Real output:
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the AWS Educate badge, and it is not one of the platform's own assessments.
+```
+processed: 8   dead-lettered: 2   retried at least once: 3
+accounted for: 10 of 10
+RESULT: PASS - every event is either processed or in the dead letter queue
+```
 
-## Deliverables
+```
+happy path: 10 events, handler never fails                  10     0  yes
+one poison message                                           9     1  yes
+handler fails twice then works                              10     0  yes
+handler is down for everything                               0     6  yes
+max receive count of 1 kills on the first failure            4     1  yes
+batch size larger than the queue                             2     1  yes
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+6/6 cases behave the way a queue must
+```
+
+## The rule the whole project is about
+
+An event is processed, retried, or dead-lettered. It is never silently dropped. The simulator keeps the queue as a plain list and re-appends a failed event, which is exactly what a visibility timeout does in a real queue, and the run ends with `accounted_for == len(events)` as an assertion rather than a hope.
+
+## What this project taught
+
+- The interesting part of serverless is not the function, it is what happens to the event the function could not handle. A dead letter queue with a max receive count is the difference between a bug you can see and a bug you cannot.
+- A batch bigger than the queue, a max receive count of 1, and a handler that fails every time are all cases worth writing down before they happen in production.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 10 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only.

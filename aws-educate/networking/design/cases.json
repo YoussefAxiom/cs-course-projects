@@ -1,0 +1,12 @@
+[
+  {"id": "T1", "source": "203.0.113.9", "port": 443, "expected": true, "why": "a shopper on HTTPS"},
+  {"id": "T2", "source": "203.0.113.9", "port": 80, "expected": true, "why": "a shopper on HTTP, redirected"},
+  {"id": "T3", "source": "198.51.100.4", "port": 22, "expected": false, "why": "SSH from the internet"},
+  {"id": "T4", "source": "10.0.1.5", "port": 22, "expected": true, "why": "SSH from the public subnet"},
+  {"id": "T5", "source": "198.51.100.4", "port": 5432, "expected": false, "why": "database port from the internet"},
+  {"id": "T6", "source": "10.0.2.7", "port": 5432, "expected": true, "why": "the app talking to the database"},
+  {"id": "T7", "source": "10.0.1.5", "port": 5432, "expected": false, "why": "the web tier has no business on the database port"},
+  {"id": "T8", "source": "203.0.113.9", "port": 3306, "expected": false, "why": "a port nobody opened"},
+  {"id": "T9", "source": "203.0.113.9", "port": 8080, "expected": false, "why": "an internal port left closed"},
+  {"id": "T10", "source": "10.0.2.7", "port": 443, "expected": true, "why": "the app subnet reaching the payment provider"}
+]

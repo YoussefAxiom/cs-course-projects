@@ -1,0 +1,8 @@
+{
+  "function": "resize-thumbnail",
+  "queue": "thumbnails",
+  "batch_size": 5,
+  "visibility_timeout_s": 30,
+  "max_receive_count": 3,
+  "dead_letter_queue": "thumbnails-dlq"
+}

@@ -1,23 +1,60 @@
-# Getting Started with Networking
+# Getting Started with Networking — a VPC on paper
 
-**Project:** مخطط VPC افتراضي
-**Estimated project time:** 90 minutes (time for the project itself, not the course length)
-**Platform:** AWS Educate
-**Status:** planned — the folder exists, the deliverable is not built yet.
+A virtual VPC design with two subnets, CIDR arithmetic worked by hand in code, eight access rules with a reason each, and ten paper tests that say what should be allowed and what should not. Nothing opens a socket: the whole project is arithmetic and tables, which is the point, because a network can be reviewed before it exists.
 
-## What the project asks for
+## What is in the box
 
-A virtual VPC diagram with two subnets, CIDR arithmetic worked by hand, access rules, and 8 access rules with 10 paper design tests (no connection, no commands).
+| file | what it is |
+| --- | --- |
+| `design/vpc.json` | the VPC, its two subnets, and eight access rules with a reason on every rule |
+| `design/cases.json` | ten paper tests: a source address, a port, the expected answer and why |
+| `src/cidr.py` | block arithmetic: usable range, containment, overlap, splitting |
+| `src/check_design.py` | checks the design and draws it |
+| `src/evaluate.py` | decides each paper test from the rules and compares it with the expected answer |
+| `tests/test_networking.py` | 19 tests |
 
-## المطلوب في المشروع
+## Run it
 
-مخطط VPC افتراضي بشبكتين فرعيتين، حساب CIDR باليد، و٨ قواعد وصول و١٠ حالات اختبار ورقية (بلا اتصال أو أوامر).
+```bash
+python3 src/check_design.py --rules   # check the design and print the rule table
+python3 src/evaluate.py               # 10 paper tests, exit 1 on any mismatch
+```
 
-## Scope rules
+Real output:
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the AWS Educate badge, and it is not one of the platform's own assessments.
+```
+VPC 10.0.0.0/16  (course-catalogue-vpc, eu-west-1)
+  +------------------------------------------------------------------+
+  | public-web [public] 10.0.1.0/24                                   |
+  | load balancer and the static front end                            |
+  | usable 10.0.1.1 - 10.0.1.254 (254 hosts)                          |
+  +------------------------------------------------------------------+
+  | private-app [private] 10.0.2.0/24                                 |
+  | application instances and the database                            |
+  | usable 10.0.2.1 - 10.0.2.254 (254 hosts)                          |
+  +------------------------------------------------------------------+
 
-## Deliverables
+RESULT: PASS - subnets fit, nothing overlaps, every rule has a reason
+```
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+And the paper tests: `10/10 cases match the design`.
+
+## The rules, and why the order matters
+
+The list is ordered like a firewall: first match wins. `R3` allows SSH from the public subnet and sits above `R4`, which denies SSH from the internet, so the narrow allow beats the broad deny. When I first wrote the evaluator with "deny always wins", the design's own test `T4` failed, and the fix was to make the ordering explicit instead of hiding it in the code.
+
+## What this project taught
+
+- CIDR is not hard, it is just easy to get wrong quietly. Writing the arithmetic down means a reviewer can check `10.0.2.0/24` in ten seconds instead of trusting it.
+- A rule without a reason is a rule nobody dares delete. The checker refuses a rule whose `why` is shorter than four words.
+- The design check catches the classic mistakes on its own: a subnet outside the VPC, overlapping subnets, SSH or a database port open to `0.0.0.0/0`.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 19 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only.

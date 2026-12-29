@@ -1,0 +1,17 @@
+{
+  "vpc": {"cidr": "10.0.0.0/16", "region": "eu-west-1", "name": "course-catalogue-vpc"},
+  "subnets": [
+    {"name": "public-web", "cidr": "10.0.1.0/24", "tier": "public", "purpose": "load balancer and the static front end"},
+    {"name": "private-app", "cidr": "10.0.2.0/24", "tier": "private", "purpose": "application instances and the database"}
+  ],
+  "rules": [
+    {"id": "R1", "direction": "inbound", "port": 443, "source": "0.0.0.0/0", "allow": true, "why": "the public web tier serves HTTPS to anyone"},
+    {"id": "R2", "direction": "inbound", "port": 80, "source": "0.0.0.0/0", "allow": true, "why": "port 80 only redirects to 443"},
+    {"id": "R3", "direction": "inbound", "port": 22, "source": "10.0.1.0/24", "allow": true, "why": "operators reach the web tier only from inside the public subnet"},
+    {"id": "R4", "direction": "inbound", "port": 22, "source": "0.0.0.0/0", "allow": false, "why": "SSH open to the world is the classic way in"},
+    {"id": "R5", "direction": "inbound", "port": 5432, "source": "10.0.2.0/24", "allow": true, "why": "only the app subnet talks to the database"},
+    {"id": "R6", "direction": "inbound", "port": 5432, "source": "0.0.0.0/0", "allow": false, "why": "a database port on the internet is a breach waiting for a scanner"},
+    {"id": "R7", "direction": "outbound", "port": 443, "source": "10.0.2.0/24", "allow": true, "why": "the app calls the payment provider over HTTPS"},
+    {"id": "R8", "direction": "outbound", "port": 0, "source": "0.0.0.0/0", "allow": false, "why": "everything else outbound is denied by default"}
+  ]
+}
