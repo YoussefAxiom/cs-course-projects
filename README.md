@@ -6,7 +6,7 @@ Every project runs offline or on paper, with synthetic data. No cloud account, n
 
 ## Status
 
-All thirteen projects are built and tested. Every folder holds working code, tests, a bilingual README and a requirements file. A project moves to `in progress` when its artifacts start landing in its folder, and to `done` when its acceptance criteria can be checked from the files in this repository.
+All thirteen projects are built and tested: **173 tests across the 13 projects**, green locally and in CI (latest passing run on commit `5b40698`). Every folder holds working code, `tests/`, an English and an Arabic README, and a requirements file. The status column says `done` when a project's acceptance criteria can be checked from the files in this repository, which is now true for all of them.
 
 ## AWS Educate — 8 projects, 90 minutes each
 
@@ -41,7 +41,25 @@ The time column is the estimate for the project on its own. It is not the course
 
 كل مشروع بيتم أوفلاين أو على الورق ببيانات اصطناعية: مفيش حساب سحابي، ولا شبكة حقيقية، ولا جهاز حقيقي، ولا عينة خبيثة، ولا ادعاء بنتيجة مشروع مانتجها. وكل مشروع اقتراح تدريب مكتوب للريبو ده، مش متطلب رسمي من بادج المنصة، ومش واحد من تقييمات المنصة نفسها.
 
-**الحالة:** الفولدرات والموجزات موجودة، ومفيش مشروع اتبني لحد الآن، فكل الصفوف مكتوب فيها `planned`. المشروع بيتحول لـ`in progress` أول ما تبدأ ملفاته تتحط في فولدره، ولـ`done` لما معايير القبول بتاعته تبقى قابلة للفحص من الملفات اللي في الريبو.
+**الحالة: الـ١٣ مشروع كلهم مبنيين ومختبَرين** — ١٧٣ اختبار في الـ١٣ مشروع، كلهم ناجحين محليًا وفي CI (آخر تشغيل ناجح: commit `5b40698`). كل فولدر فيه كود بيشتغل و`tests/` وREADME إنجليزي وعربي و`requirements.txt`، ومفيش فولدر فاضي ومفيش TODO.
+
+| # | الكورس | المشروع | الوقت | الاختبارات |
+| --- | --- | --- | --- | --- |
+| 1 | Cloud 101 | خريطة خدمات وتصميم من ثلاث طبقات | ٩٠ دقيقة | ١١ |
+| 2 | Getting Started with Compute | محاكاة نسخة حوسبة محلية | ٩٠ دقيقة | ١١ |
+| 3 | Getting Started with Cloud Operations | غرفة عمليات محلية | ٩٠ دقيقة | ١٥ |
+| 4 | Getting Started with Networking | مخطط VPC افتراضي على الورق | ٩٠ دقيقة | ١٩ |
+| 5 | Getting Started with Databases | قاعدة محلية ببيانات مولّدة | ٩٠ دقيقة | ٩ |
+| 6 | Getting Started with Serverless | محاكاة دالة وطابور محليًا | ٩٠ دقيقة | ١٠ |
+| 7 | Introduction to Generative AI | دفتر توجيهات ومعايير تقييم | ٩٠ دقيقة | ١٣ |
+| 8 | Machine Learning Foundations | خط تدريب وتقييم محلي | ٩٠ دقيقة | ١١ |
+| 9 | Networking Basics | تصميم شبكة منزل ومكتب وهمية | ٦ ساعات | ١٣ |
+| 10 | Endpoint Security | تحليل لوج اصطناعي وضوابط جهازين | ٥ ساعات | ١٩ |
+| 11 | Introduction to Modern AI | تصنيف محلي لرسائل ملفقة | ٣ ساعات | ١٢ |
+| 12 | Network Defense | مخطط دفاع طبقي ومراجعة أحداث | ٤ ساعات | ١٣ |
+| 13 | Cyber Threat Management | صفحة سياسة وسجل مخاطر | ٣ ساعات | ١٧ |
+
+الـCI بيشغّل اختبارات الـ١٣ مشروع كلهم في كل push وفي كل pull request، من ملف واحد: `.github/workflows/ci.yml`.
 
 **مدة المشروع** في الجدول تقدير للمشروع لوحده، مش مدة الكورس ومش جدول زمني.
 
