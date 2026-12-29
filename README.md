@@ -6,7 +6,7 @@ Every project runs offline or on paper, with synthetic data. No cloud account, n
 
 ## Status
 
-All thirteen projects are built and tested: **173 tests across the 13 projects**, green locally and in CI (latest passing run on commit `5b40698`). Every folder holds working code, `tests/`, an English and an Arabic README, and a requirements file. The status column says `done` when a project's acceptance criteria can be checked from the files in this repository, which is now true for all of them.
+All thirteen projects are built and tested: **173 tests across the 13 projects**, green locally and in CI (https://github.com/YoussefAxiom/cs-course-projects/actions). Every folder holds working code, `tests/`, an English and an Arabic README, and a requirements file. The status column says `done` when a project's acceptance criteria can be checked from the files in this repository, which is now true for all of them.
 
 ## AWS Educate — 8 projects, 90 minutes each
 
@@ -41,7 +41,7 @@ The time column is the estimate for the project on its own. It is not the course
 
 كل مشروع بيتم أوفلاين أو على الورق ببيانات اصطناعية: مفيش حساب سحابي، ولا شبكة حقيقية، ولا جهاز حقيقي، ولا عينة خبيثة، ولا ادعاء بنتيجة مشروع مانتجها. وكل مشروع اقتراح تدريب مكتوب للريبو ده، مش متطلب رسمي من بادج المنصة، ومش واحد من تقييمات المنصة نفسها.
 
-**الحالة: الـ١٣ مشروع كلهم مبنيين ومختبَرين** — ١٧٣ اختبار في الـ١٣ مشروع، كلهم ناجحين محليًا وفي CI (آخر تشغيل ناجح: commit `5b40698`). كل فولدر فيه كود بيشتغل و`tests/` وREADME إنجليزي وعربي و`requirements.txt`، ومفيش فولدر فاضي ومفيش TODO.
+**الحالة: الـ١٣ مشروع كلهم مبنيين ومختبَرين** — ١٧٣ اختبار في الـ١٣ مشروع، كلهم ناجحين محليًا وفي CI (رابط التشغيلات: https://github.com/YoussefAxiom/cs-course-projects/actions). كل فولدر فيه كود بيشتغل و`tests/` وREADME إنجليزي وعربي و`requirements.txt`، ومفيش فولدر فاضي ومفيش TODO.
 
 | # | الكورس | المشروع | الوقت | الاختبارات |
 | --- | --- | --- | --- | --- |
