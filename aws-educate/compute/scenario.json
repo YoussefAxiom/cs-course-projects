@@ -1,0 +1,7 @@
+[
+  {"action": "start", "seconds": 900},
+  {"action": "stop", "seconds": 0},
+  {"action": "start", "seconds": 1800},
+  {"action": "stop", "seconds": 0},
+  {"action": "terminate", "seconds": 0}
+]

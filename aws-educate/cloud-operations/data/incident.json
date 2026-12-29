@@ -1,0 +1,11 @@
+{
+  "title": "Checkout API latency spike, 29 December",
+  "severity": "CRITICAL",
+  "timeline": [
+    {"stage": "detect", "at": "2026-12-29T09:18:00+00:00", "what": "LATENCY_SLO fired: p95 above 800 ms for the first time"},
+    {"stage": "acknowledge", "at": "2026-12-29T09:21:00+00:00", "what": "On-call engineer took the page and opened the dashboard"},
+    {"stage": "mitigate", "at": "2026-12-29T09:34:00+00:00", "what": "Restarted the two workers with the highest memory and shifted traffic to the second instance"},
+    {"stage": "resolve", "at": "2026-12-29T09:52:00+00:00", "what": "Memory back under 70%, p95 back to 140 ms, no alerts for 15 minutes"},
+    {"stage": "review", "at": "2026-12-29T11:05:00+00:00", "what": "Found the leak in the request cache; added a size limit and a memory alert at 80%"}
+  ]
+}

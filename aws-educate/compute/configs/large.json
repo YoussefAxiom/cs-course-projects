@@ -1,0 +1,1 @@
+{"name": "large", "vcpu": 8, "memory_gb": 32, "disk_gb": 200, "price_per_hour": 0.368, "workload": "A batch job that trains a model for 40 minutes a night and idles the rest of the day."}

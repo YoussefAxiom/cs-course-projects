@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run every project's tests
+        run: |
+          set -e
+          projects=$(find . -type d -name tests -not -path './.git/*' | sed 's|/tests$||' | sort)
+          if [ -z "$projects" ]; then echo "no projects found"; exit 1; fi
+          for project in $projects; do
+            echo "::group::$project"
+            ( cd "$project" && python3 -m unittest discover -s tests )
+            echo "::endgroup::"
+          done

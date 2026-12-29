@@ -1,0 +1,1 @@
+{"name": "small", "vcpu": 2, "memory_gb": 4, "disk_gb": 20, "price_per_hour": 0.023, "workload": "A static site and a cron job that rebuilds it twice a day."}

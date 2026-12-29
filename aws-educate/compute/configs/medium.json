@@ -1,0 +1,1 @@
+{"name": "medium", "vcpu": 4, "memory_gb": 16, "disk_gb": 80, "price_per_hour": 0.092, "workload": "An API for a class project: a few hundred requests a day and a small database."}

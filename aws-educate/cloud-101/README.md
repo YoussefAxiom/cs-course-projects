@@ -1,23 +1,66 @@
-# Cloud 101
+# Cloud 101 — service map and three-layer design
 
-**Project:** خريطة خدمات وتصميم من ثلاث طبقات
-**Estimated project time:** 90 minutes (time for the project itself, not the course length)
-**Platform:** AWS Educate
-**Status:** planned — the folder exists, the deliverable is not built yet.
+A design document for a fictional course catalogue, plus a checker that refuses to let the design stay vague. The project asks for eight services mapped to their job, a three-layer picture, four roles with boundaries, and six decisions with the alternative that was rejected and the reason.
 
-## What the project asks for
+## What is in the box
 
-8 services mapped to what each one does, a three-layer design diagram, a 4-role table and a log of 6 decisions with the reason for each.
+| file | what it is |
+| --- | --- |
+| `design/design.json` | the design itself: 8 services, 3 layers, 4 roles, 6 decisions |
+| `src/check_design.py` | checks the design against the rules and prints a report with a layer diagram |
+| `tests/test_check_design.py` | 11 tests, including a broken copy for every rule |
 
-## المطلوب في المشروع
+## Run it
 
-خريطة تربط ٨ خدمات بوظائفها، رسم لتصميم من ٣ طبقات، جدول بـ٤ أدوار، وسجل بـ٦ قرارات وأسبابها.
+```bash
+python3 src/check_design.py            # checks design/design.json
+python3 src/check_design.py other.json # checks another design
+```
 
-## Scope rules
+Exit code `0` means every rule holds, `1` means a rule is broken, `2` means the file could not be read.
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the AWS Educate badge, and it is not one of the platform's own assessments.
+Real output:
 
-## Deliverables
+```
+# Design check - Course catalogue for a fictional training institute: browse courses, enrol, pay, watch lessons.
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
++--------------------------------------------------------------+
+| PRESENTATION - What the student sees and clicks              |
+| CloudFront, S3                                               |
++--------------------------------------------------------------+
+| APPLICATION - The logic that decides and coordinates         |
+| API Gateway, Cognito, Lambda                                 |
++--------------------------------------------------------------+
+| DATA - Where state is kept after the request ends            |
+| CloudWatch, DynamoDB, RDS                                    |
++--------------------------------------------------------------+
+
+services: 8/8   roles: 4/4   decisions: 6/6
+
+RESULT: PASS - every rule holds
+exit=0
+```
+
+## What the checker enforces
+
+- exactly 8 services, all with different names, each with a job described in real words;
+- every service sits in one of the three layers, and no layer is left empty;
+- exactly 4 roles, and every role says both what it can do and what it cannot do;
+- exactly 6 decisions, each with the decision, the rejected alternative, and the reason.
+
+The "what it cannot do" rule is the one that matters most: a role without a stated boundary is a role nobody can review.
+
+## What this project taught
+
+- A cloud design is a list of decisions, not a list of services. Writing the rejected alternative next to each choice is what makes the design reviewable later.
+- Putting the rules in code turns "the document is finished" into a check anyone can run, and the checker caught two thin entries in my own first draft.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 11 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only, so `requirements.txt` has nothing to install.

@@ -1,0 +1,110 @@
+{
+  "application": "Course catalogue for a fictional training institute: browse courses, enrol, pay, watch lessons.",
+  "layers": {
+    "presentation": "What the student sees and clicks",
+    "application": "The logic that decides and coordinates",
+    "data": "Where state is kept after the request ends"
+  },
+  "services": [
+    {
+      "name": "S3",
+      "layer": "presentation",
+      "job": "Serves the static front end and the recorded lesson files"
+    },
+    {
+      "name": "CloudFront",
+      "layer": "presentation",
+      "job": "Caches the front end and video near the student"
+    },
+    {
+      "name": "API Gateway",
+      "layer": "application",
+      "job": "One entry point for every browser request, with throttling"
+    },
+    {
+      "name": "Lambda",
+      "layer": "application",
+      "job": "Runs the enrol, pay and progress handlers without a server to keep alive"
+    },
+    {
+      "name": "Cognito",
+      "layer": "application",
+      "job": "Signs students in and hands the API a verified identity"
+    },
+    {
+      "name": "DynamoDB",
+      "layer": "data",
+      "job": "Stores enrolments and lesson progress per student"
+    },
+    {
+      "name": "RDS",
+      "layer": "data",
+      "job": "Stores courses, prices and payments, where joins and totals matter"
+    },
+    {
+      "name": "CloudWatch",
+      "layer": "data",
+      "job": "Keeps the logs and metrics the team reads when something breaks"
+    }
+  ],
+  "roles": [
+    {
+      "name": "Student",
+      "can": "browse, enrol, pay, watch",
+      "cannot": "see another student's progress"
+    },
+    {
+      "name": "Instructor",
+      "can": "publish a course, see enrolments",
+      "cannot": "read payment details"
+    },
+    {
+      "name": "Support",
+      "can": "look up an enrolment and fix it",
+      "cannot": "change a price or refund"
+    },
+    {
+      "name": "Administrator",
+      "can": "manage users and prices",
+      "cannot": "read lesson video access logs without an approved reason"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "D1",
+      "decision": "Static front end on S3 behind CloudFront",
+      "alternative": "Run the front end on a server",
+      "reason": "Nothing to patch and nothing to keep warm for pages that never change per user"
+    },
+    {
+      "id": "D2",
+      "decision": "Lambda behind API Gateway for the handlers",
+      "alternative": "One always-on container",
+      "reason": "Traffic is a few hundred requests a day; paying for idle time is waste"
+    },
+    {
+      "id": "D3",
+      "decision": "DynamoDB for enrolments and progress",
+      "alternative": "RDS for everything",
+      "reason": "The access pattern is a single key lookup per student per lesson, and it grows with students"
+    },
+    {
+      "id": "D4",
+      "decision": "RDS for courses and payments",
+      "alternative": "DynamoDB for everything",
+      "reason": "Payments need totals and joins across tables, which is what a relational store is for"
+    },
+    {
+      "id": "D5",
+      "decision": "Cognito for identity",
+      "alternative": "A hand-written login service",
+      "reason": "Password reset, tokens and lockout are the part people get wrong when they write it themselves"
+    },
+    {
+      "id": "D6",
+      "decision": "CloudWatch for logs and metrics",
+      "alternative": "Log files on the instances",
+      "reason": "There are no instances to log into, and the first question in an incident is what happened before it"
+    }
+  ]
+}

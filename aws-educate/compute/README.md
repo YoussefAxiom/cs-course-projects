@@ -1,23 +1,59 @@
-# Getting Started with Compute
+# Getting Started with Compute — a local instance simulation
 
-**Project:** محاكاة نسخة حوسبة محلية
-**Estimated project time:** 90 minutes (time for the project itself, not the course length)
-**Platform:** AWS Educate
-**Status:** planned — the folder exists, the deliverable is not built yet.
+A small model of a compute instance: the states it can be in, the moves between them, three configurations, and a run log that shows what a day of start/stop actually costs.
 
-## What the project asks for
+## What is in the box
 
-A local simulation of a compute instance: states and transitions, three JSON configurations, and a simulated run log.
+| file | what it is |
+| --- | --- |
+| `src/instance.py` | the state machine: `pending -> running -> stopped -> terminated`, with the moves that are allowed |
+| `src/simulate.py` | runs a config through a scripted day and prints the run log |
+| `configs/small.json`, `medium.json`, `large.json` | three machine sizes with a workload written next to each |
+| `scenario.json` | the day: start, stop, start, stop, terminate |
+| `tests/test_instance.py` | 11 tests on the state machine and the simulation |
 
-## المطلوب في المشروع
+## Run it
 
-محاكاة لنسخة حوسبة محلية: الحالات والانتقالات بينها، ثلاثة تكوينات JSON، وسجل تشغيل وهمي.
+```bash
+python3 src/simulate.py configs/small.json
+python3 src/simulate.py configs/large.json scenario.json --out run-log.txt
+```
 
-## Scope rules
+Real output for the small configuration:
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the AWS Educate badge, and it is not one of the platform's own assessments.
+```
+config: small: 2 vCPU, 4 GiB RAM, 20 GiB disk, 0.023/h, state=pending, running=0s, cost=0.0
+workload: A static site and a cron job that rebuilds it twice a day.
 
-## Deliverables
+step 1: start     -> running    running_total=900s cost=0.0057
+step 2: stop      -> stopped    running_total=900s cost=0.0057
+step 3: start     -> running    running_total=2700s cost=0.0173
+step 4: stop      -> stopped    running_total=2700s cost=0.0173
+step 5: terminate -> terminated running_total=2700s cost=0.0173
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+final state: terminated
+running time: 2700s (0.75 h)
+cost: 0.0173
+if it had run all day: 0.552
+```
+
+## The model, and why it is this small
+
+Four states and three actions are enough to make the point the course makes: you pay for the time an instance is **running**, not for the time it exists. The simulation refuses a move that is not in the table (`stop` on a pending instance, `start` after `terminate`), and a refused step is logged instead of crashing the run, because a real runbook has to survive a wrong click.
+
+`seconds` on each event is how long the instance stays in the state that event moves it into. That is why a `stop` costs nothing and a `start` costs everything.
+
+## What this project taught
+
+- The expensive part of compute is idle time. The same workload costs 0.0173 on the small size and 0.276 on the large one for identical usage, and running either all day would cost 0.552 and 8.832.
+- A state machine written down as a table is easier to review than a chain of `if`s, and it makes the illegal moves obvious.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 11 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only.
