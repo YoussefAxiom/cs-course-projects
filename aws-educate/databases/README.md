@@ -51,3 +51,9 @@ python3 -m unittest discover -s tests    # 9 tests
 ## Requirements
 
 Python 3.10 or newer. `sqlite3` ships with Python, so nothing to install.
+
+## Interview question
+
+**Your backup test deletes the original database on purpose. Why?**
+
+Because a backup that has never been restored is a hope. If the original file is still there, a restore that silently does nothing looks exactly like a successful restore. Deleting it first removes that ambiguity: either the data comes back from the backup or the test fails, and the fingerprint comparison afterwards proves the content, not just the file's existence.
