@@ -1,23 +1,54 @@
-# Machine Learning Foundations
+# Machine Learning Foundations — a local training and evaluation pipeline
 
-**Project:** خط تدريب وتقييم محلي
-**Estimated project time:** 90 minutes (time for the project itself, not the course length)
-**Platform:** AWS Educate
-**Status:** planned — the folder exists, the deliverable is not built yet.
+A synthetic dataset, a linear regression trained with gradient descent in plain Python, an honest train/test split, and a reproducibility check that trains twice and compares every weight and every metric.
 
-## What the project asks for
+## What is in the box
 
-A synthetic CSV, a local training and evaluation pipeline for a linear regression, and an error metric that repeats with the same seed.
+| file | what it is |
+| --- | --- |
+| `src/make_data.py` | writes the synthetic CSV: three features, a linear truth, and noise, all from a seed |
+| `src/linear.py` | standardisation, gradient descent, prediction, and the metrics (MSE, RMSE, MAE, R²) |
+| `src/train.py` | trains, prints the metrics, and can prove the run repeats |
+| `data/house_prices.csv` | 200 rows, generated with seed 4 |
+| `tests/test_ml.py` | 11 tests |
 
-## المطلوب في المشروع
+## Run it
 
-CSV اصطناعي، وخط تدريب وتقييم محلي لنموذج انحدار خطي، ومقياس خطأ يتكرر بالبذرة نفسها.
+```bash
+python3 src/make_data.py
+python3 src/train.py --check-reproducible
+```
 
-## Scope rules
+Real output:
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the AWS Educate badge, and it is not one of the platform's own assessments.
+```
+rows: 200   train 150   test 50   seed 0
+split         mse      rmse       mae        r2
+train     59.3914    7.7066    6.3731     0.999
+test      77.3434    8.7945    7.0241    0.9988
+weights (standardised): [237.701104, -30.173634, -52.468802]  bias 663.7798
 
-## Deliverables
+reproducible: YES - same seed, same weights, same metrics
+```
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+## What is actually being measured
+
+The data comes from a linear rule plus Gaussian noise, so a linear model should recover it: the test R² is 0.9988, and the error that remains is the noise that was added on purpose. A model that predicts the mean would score R² 0, and there is a test that pins that baseline down, so "better than nothing" is measured rather than assumed.
+
+Standardising the features before gradient descent is not decoration: without it the learning rate that works for `size_m2` (40 to 220) makes `rooms` (1 to 6) move far too slowly.
+
+## What this project taught
+
+- A metric is only meaningful next to a baseline. R² 0.9988 sounds impressive until you know the data is linear and the remaining error is the noise the generator added.
+- Reproducibility is a test, not a promise: `--check-reproducible` trains twice and compares, and it fails the run when the two disagree.
+- Standardising features is the difference between gradient descent converging and gradient descent crawling.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 11 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only: no numpy, no scikit-learn.

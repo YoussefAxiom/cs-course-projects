@@ -1,23 +1,59 @@
-# Introduction to Generative AI
+# Introduction to Generative AI — a prompt notebook with criteria and risks
 
-**Project:** دفتر توجيهات ومعايير تقييم
-**Estimated project time:** 90 minutes (time for the project itself, not the course length)
-**Platform:** AWS Educate
-**Status:** planned — the folder exists, the deliverable is not built yet.
+Six prompts for a fictional student-support assistant, each with what it is for, how its answer would be judged, what could go wrong, and what a bad answer looks like. It is paper work on purpose: nothing here calls a model, and nothing claims an output.
 
-## What the project asks for
+## What is in the box
 
-A notebook of 6 prompts with evaluation criteria and the risks of each; paper work only, no model run and no claim about generated output.
+| file | what it is |
+| --- | --- |
+| `prompts/prompts.json` | the six prompts with purpose, criteria, risks and a description of a bad answer |
+| `prompts/evaluations.json` | the scoring sheet, empty on purpose until a person has judged a real answer |
+| `src/check_prompts.py` | checks the notebook against the rules and renders it as a document |
+| `src/evaluate.py` | scores prompts against a human's marks, and says plainly when nothing has been evaluated |
+| `docs/notebook.md` | the rendered notebook, written by the checker |
+| `tests/test_generative_ai.py` | 13 tests |
 
-## المطلوب في المشروع
+## Run it
 
-دفتر ٦ توجيهات مع معايير تقييم ومخاطر لكل واحد؛ عمل ورقي محلي بلا تشغيل نموذج ولا ادعاء نتائج توليد.
+```bash
+python3 src/check_prompts.py --render   # check, print coverage, write docs/notebook.md
+python3 src/evaluate.py                 # 0 of 6 evaluated, by design
+```
 
-## Scope rules
+Real output:
 
-- Everything runs offline or on paper, with synthetic data. No cloud account, no real network, no real device, no malicious sample, and no claim about output the project did not produce.
-- This is a practice project written for this repository. It is a training suggestion, not an official requirement of the AWS Educate badge, and it is not one of the platform's own assessments.
+```
+id   purpose                                                    criteria  risks
+P1   Explain a course prerequisite in plain Arabic for a fir           3      2
+P2   Turn a lecture summary into ten exam questions                    4      2
+P3   Give feedback on a code snippet a student submitted               4      2
+P4   Draft a polite reply to a student asking for a deadline           4      2
+P5   Summarise a long forum thread into decisions and open q           4      2
+P6   Explain an error message to a beginner without solving            4      2
 
-## Deliverables
+RESULT: PASS - 6 prompts, every one with criteria, risks and a description of a bad answer
+```
 
-Nothing here yet. When the project is built, this folder holds its artifacts (the document, table, diagram, data files or code the brief asks for) and this README gets the result and how to check it.
+```
+0 of 6 prompts have been evaluated. Nothing is claimed about model output, by design.
+```
+
+## Why there are no "results"
+
+A prompt with no criteria is a wish. This project is the part before the run: decide what a good answer must contain, what could go wrong, and what a bad answer looks like, so that when someone does run it there is something to judge against. The evaluator reports `0 of 6` until a person fills `evaluations.json`, and the checker refuses any file that claims a real model output.
+
+## What this project taught
+
+- Writing the evaluation criteria first changes the prompt: `P3` stopped asking for "feedback" and started asking for at most three problems with a line number and a hint that stops short of the answer.
+- Naming the risk is the useful half. "It might be wrong" is not a risk; "it hands over the finished solution and removes the exercise" is.
+- An honest `0 of 6` is worth more than a made-up pass rate.
+
+## Tests
+
+```bash
+python3 -m unittest discover -s tests    # 13 tests
+```
+
+## Requirements
+
+Python 3.10 or newer. Standard library only.

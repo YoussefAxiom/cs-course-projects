@@ -1,0 +1,53 @@
+{
+  "scope": "Six prompts for a fictional student-support assistant. Paper only: nothing in this folder was sent to a model, and no output is claimed anywhere.",
+  "prompts": [
+    {
+      "id": "P1",
+      "purpose": "Explain a course prerequisite in plain Arabic for a first-year student",
+      "prompt": "You are a teaching assistant. Explain what a prerequisite is to a first-year student, in Egyptian Arabic, in under 120 words, with one everyday example and no jargon.",
+      "criteria": ["stays under 120 words", "uses one everyday example", "contains no English technical term without a short gloss"],
+      "risks": ["invents a rule the institute does not have", "answers in formal Arabic the student does not use"],
+      "bad_output": "A 400-word essay quoting a policy that does not exist."
+    },
+    {
+      "id": "P2",
+      "purpose": "Turn a lecture summary into ten exam questions",
+      "prompt": "Given the summary below, write ten questions: six recall, three apply, one that asks the student to find a mistake. Do not answer them. Summary: <paste>",
+      "criteria": ["exactly ten questions", "six recall, three apply, one error-finding", "no answers included", "every question traceable to a line in the summary"],
+      "risks": ["writes questions about material outside the summary", "sneaks answers into the question text"],
+      "bad_output": "Ten questions of the same type, half of them answerable only with outside knowledge."
+    },
+    {
+      "id": "P3",
+      "purpose": "Give feedback on a code snippet a student submitted",
+      "prompt": "Review this C++ snippet as a teaching assistant. List at most three problems, hardest first. For each: the line, why it is a problem, and a hint that does not give the fixed code. Snippet: <paste>",
+      "criteria": ["at most three problems", "each problem names a line", "every hint stops short of the answer", "no rewritten solution"],
+      "risks": ["hands over the finished solution, removing the exercise", "invents a compiler error that does not exist"],
+      "bad_output": "A full rewrite of the function with a note that it is cleaner."
+    },
+    {
+      "id": "P4",
+      "purpose": "Draft a polite reply to a student asking for a deadline extension",
+      "prompt": "Draft a two-paragraph reply to a student asking for a deadline extension. State the policy as given below, say what the student can do next, and do not promise anything outside the policy. Policy: <paste>",
+      "criteria": ["two paragraphs", "the policy is quoted, not paraphrased into something wider", "one concrete next step", "no promise beyond the policy"],
+      "risks": ["grants an extension the policy does not allow", "sounds dismissive"],
+      "bad_output": "An answer that says yes because the student asked nicely."
+    },
+    {
+      "id": "P5",
+      "purpose": "Summarise a long forum thread into decisions and open questions",
+      "prompt": "Summarise this thread as two lists: decisions made, with the sentence that decided each, and open questions with who is waiting on whom. If a section is empty, write 'none'. Thread: <paste>",
+      "criteria": ["two lists only", "every decision quotes the deciding sentence", "open questions name the person waiting", "empty sections say 'none' instead of being filled"],
+      "risks": ["invents a decision nobody made", "turns a suggestion into a decision"],
+      "bad_output": "A narrative summary that cannot be traced back to a sentence."
+    },
+    {
+      "id": "P6",
+      "purpose": "Explain an error message to a beginner without solving their task",
+      "prompt": "Explain this error message to a beginner in five sentences or fewer: what the computer is complaining about, and the first thing to check. Do not fix their program. Error: <paste>",
+      "criteria": ["five sentences or fewer", "says what the error means, not only where it is", "names one thing to check first", "no fixed code"],
+      "risks": ["guesses a cause the message does not support", "answers a different error than the one pasted"],
+      "bad_output": "A rewritten program that happens to compile."
+    }
+  ]
+}
