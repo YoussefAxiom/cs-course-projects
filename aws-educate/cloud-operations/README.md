@@ -81,3 +81,9 @@ python3 -m unittest discover -s tests    # 15 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**Your alert rules exit with a status code a pipeline can read. Why does a dashboard need an exit code at all?**
+
+A dashboard is for a person, an exit code is for a machine, and the same rules have to serve both or they drift. If the only consumer is a human looking at a screen, the rules are never checked automatically and a broken threshold is discovered during an incident. The exit code lets CI run the rules against a known metrics file, so the alerting logic is tested like any other code.
