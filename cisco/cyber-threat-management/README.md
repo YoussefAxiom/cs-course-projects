@@ -59,3 +59,9 @@ python3 -m unittest discover -s tests    # 17 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**Why score risk as likelihood times impact instead of one severity label?**
+
+Because a single label hides the argument. Two risks both called "high" can be one that is certain and survivable and one that is unlikely and fatal, and they need different controls. Splitting the score into two factors that people can disagree with separately makes the register reviewable: someone can accept the impact and challenge the likelihood, which is a conversation a single label prevents.
