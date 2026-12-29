@@ -64,3 +64,9 @@ python3 -m unittest discover -s tests    # 11 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only, so `requirements.txt` has nothing to install.
+
+## Interview question
+
+**You require every design decision to name the alternative you rejected and why. What does that add over a decision on its own?**
+
+A decision on its own cannot be reviewed: a reader can only agree or disagree with the outcome. Naming the rejected option and the reason turns it into a claim someone can check - "we chose managed queues over a database table because of retry semantics" can be argued with, and the argument is where a wrong assumption gets caught. It also stops the design from looking inevitable, which is how designs stop being questioned.
