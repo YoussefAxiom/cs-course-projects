@@ -58,3 +58,9 @@ python3 -m unittest discover -s tests    # 13 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**Every access rule carries a reason. Why is that a security requirement and not documentation?**
+
+Because a rule without a reason cannot be safely removed, and rules that cannot be removed accumulate until the policy is unreadable and nobody knows what is still needed. The reason is what lets the next person decide whether the rule still applies when the system changes. In an audit it is also the difference between "we allow this because of X" and "we do not know why this is open".
