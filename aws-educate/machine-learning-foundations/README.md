@@ -52,3 +52,9 @@ python3 -m unittest discover -s tests    # 11 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only: no numpy, no scikit-learn.
+
+## Interview question
+
+**Why train twice and compare every weight?**
+
+To prove the run is reproducible. Gradient descent with a fixed seed should produce identical weights; if it does not, something is reading time, iteration order or randomness that is not seeded, and any result from that pipeline is unrepeatable. Comparing metrics alone would hide small differences that grow into different conclusions on a rerun.
