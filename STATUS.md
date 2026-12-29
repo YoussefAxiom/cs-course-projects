@@ -3,7 +3,7 @@
 | item | status | evidence |
 | --- | --- | --- |
 | Thirteen course projects | done | eight AWS Educate and five Cisco folders, each with code, tests, an English and an Arabic README and a requirements file |
-| Tests | done | each folder's `tests/`, run in CI on every push |
+| Tests | done, 173 | counted by running all 13 suites on 29 December 2026: 11, 11, 15, 19, 9, 10, 13, 11, 17, 19, 12, 13, 13 - all passing |
 | CI | done | `.github/workflows/ci.yml` |
 | Interview question per course | done | one question with its answer at the end of every project README |
 | Small working project per course | done | each folder runs offline: a script with a result you can check, not a document alone |
@@ -31,7 +31,7 @@
 | `aws-educate/serverless` | queue, function and dead letter queue | `src/queue_sim.py`, 10 tests |
 | `aws-educate/generative-ai` | prompt notebook with criteria and risks | `src/check_prompts.py`, 13 tests |
 | `aws-educate/machine-learning-foundations` | gradient descent pipeline with reproducibility check | `src/train.py`, 11 tests |
-| `cisco/cyber-threat-management` | policy, risk register and five-stage response | `src/risk.py`, tests in the folder |
+| `cisco/cyber-threat-management` | policy, risk register and five-stage response | `src/risk.py`, 17 tests |
 | `cisco/endpoint-security` | synthetic log, eight events, fifteen controls | `src/analyze.py`, 19 tests |
 | `cisco/introduction-to-modern-ai` | rule classifier with measured accuracy | `src/evaluate.py`, 12 tests |
 | `cisco/network-defense` | layered defence and event triage | `src/triage.py`, 13 tests |
