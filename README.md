@@ -6,7 +6,13 @@ Every project runs offline or on paper, with synthetic data. No cloud account, n
 
 ## Status
 
-All thirteen projects are built and tested: **173 tests across the 13 projects**, green locally and in CI (https://github.com/YoussefAxiom/cs-course-projects/actions). Every folder holds working code, `tests/`, an English and an Arabic README, and a requirements file. The status column says `done` when a project's acceptance criteria can be checked from the files in this repository, which is now true for all of them.
+All thirteen projects are built and tested: **173 tests across the 13 projects**, all passing. That number is not an estimate - it is the sum of what each folder's suite reports when it is run, counted on 29 December 2026: cloud-101 11, compute 11, cloud-operations 15, networking 19, databases 9, serverless 10, generative-ai 13, machine-learning-foundations 11, cyber-threat-management 17, endpoint-security 19, introduction-to-modern-ai 12, network-defense 13, networking-basics 13. To repeat it:
+
+```bash
+for d in aws-educate/* cisco/*; do
+  [ -d "$d/tests" ] && (cd "$d" && python3 -m unittest discover -s tests 2>&1 | tail -3)
+done
+``` Every folder holds working code, `tests/`, an English and an Arabic README, and a requirements file. The status column says `done` when a project's acceptance criteria can be checked from the files in this repository, which is now true for all of them.
 
 ## AWS Educate — 8 projects, 90 minutes each
 
