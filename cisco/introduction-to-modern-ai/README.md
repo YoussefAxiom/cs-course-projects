@@ -65,3 +65,9 @@ python3 -m unittest discover -s tests    # 12 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**You wrote the labels yourself and then measured accuracy against them. What does that number actually prove?**
+
+It proves the rules agree with the author's judgement on forty messages - consistency, not correctness. That is still useful: it catches the rule that was written wrong, and the per-category breakdown shows which class the rules cannot separate. What it cannot tell you is whether the labels are right, which needs a second person labelling the same messages and a measured agreement between them.
