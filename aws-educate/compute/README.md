@@ -57,3 +57,9 @@ python3 -m unittest discover -s tests    # 11 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**Why model instance states as an explicit state machine instead of calling start and stop?**
+
+Because the interesting bugs live in the transitions, not in the verbs. `terminated` cannot go back to `running`, `pending` cannot be stopped before it exists, and a double start should not create a second instance - none of that is expressible if the code is a set of functions that each do one thing. The machine makes the illegal moves impossible to write and the legal ones testable.
