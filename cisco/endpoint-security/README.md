@@ -63,3 +63,9 @@ python3 -m unittest discover -s tests    # 19 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**Why write down three open questions instead of answering them?**
+
+Because an invented answer in a security document is worse than a stated gap. The questions here could not be settled from the material available, and guessing would produce a controls table that looks complete and is wrong in exactly the places nobody checked. Writing them down keeps the uncertainty visible and gives the next person something to close.
