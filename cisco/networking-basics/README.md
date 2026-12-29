@@ -61,3 +61,9 @@ python3 -m unittest discover -s tests    # 13 tests
 ## Requirements
 
 Python 3.10 or newer. Standard library only.
+
+## Interview question
+
+**Why does the connection table use first match wins instead of "most specific rule"?**
+
+Because the order is then visible in the file and can be reasoned about without comparing every rule. First match is how packet filters actually behave, so a table that evaluates in order matches the device it describes; "most specific wins" requires a definition of specificity that two people will disagree about, and the disagreement surfaces as a connectivity bug nobody can reproduce.
